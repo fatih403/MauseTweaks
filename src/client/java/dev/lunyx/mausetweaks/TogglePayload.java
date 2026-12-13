@@ -1,4 +1,3 @@
-
 package dev.lunyx.mausetweaks;
 
 import net.minecraft.network.RegistryByteBuf;
