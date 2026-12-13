@@ -20,14 +20,16 @@ public final class MauseTweaksClient implements ClientModInitializer {
                 "key.mausetweaks.toggle",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_U,
-                KeyBinding.Category.MISC
+                "category.mausetweaks"
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (toggleKey.wasPressed()) {
                 enabled = !enabled;
+
                 if (client.player != null && client.getNetworkHandler() != null) {
                     ClientPlayNetworking.send(new TogglePayload(enabled));
+
                     client.player.sendMessage(
                             Text.translatable(enabled
                                     ? "message.mausetweaks.enabled"
